@@ -69,6 +69,8 @@ zinit snippet OMZP::sudo
 zinit snippet OMZP::command-not-found
 zinit snippet OMZP::charm
 zinit snippet OMZP::composer
+# Plugin aliases (git, composer) that break scripts defining g() or c()
+unalias c g
 
 zinit cdreplay -q
 
@@ -95,6 +97,9 @@ setopt hist_save_no_dups
 setopt hist_ignore_dups
 setopt hist_find_no_dups
 
+# Pass unmatched globs through as text (like bash), so `grep --include=*.ts` still runs
+unsetopt nomatch
+
 # completion styling
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
@@ -115,12 +120,10 @@ zstyle ':fzf-tab:*' switch-group '<' '>'
 
 
 # aliases
-alias c='clear'
 alias cat="bat"
 
 alias a="php artisan"
 alias nr="npm run"
-alias p="python manage.py"
 
 alias gs="git status"
 alias gb="git branch"
