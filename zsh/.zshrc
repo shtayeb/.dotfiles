@@ -120,8 +120,6 @@ zstyle ':fzf-tab:*' switch-group '<' '>'
 
 
 # aliases
-alias cat="bat"
-
 alias a="php artisan"
 alias nr="npm run"
 
@@ -141,7 +139,16 @@ alias gun="git reset --soft HEAD~1"
 # Eza (better ls)
 # Install eza: https://github.com/eza-community/eza/blob/main/INSTALL.md#debian-and-ubuntu
 # alias ls="eza --color=always --long --git --no-filesize --icons=always --no-time --no-user --no-permissions"
-alias ls="eza --color=always --long --git --icons=always"
+# Only at a real terminal. Scripts and coding agents get plain ls: with no path,
+# eza reads names from stdin, so it hangs or lists nothing there.
+unalias ls 2>/dev/null
+function ls {
+  if [[ -t 0 && -t 1 ]]; then
+    command eza --color=always --long --git --icons=always "$@"
+  else
+    command ls "$@"
+  fi
+}
 
 # shell integrations
 # eval "$(fzf --zsh)"

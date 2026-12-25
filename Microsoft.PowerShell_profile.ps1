@@ -32,8 +32,6 @@ Set-Alias ls eza-ls
 Set-Alias g git 
 Set-Alias grep findstr
 
-Set-Alias cat bat
-
 function serve{
 php artisan serve
 }
