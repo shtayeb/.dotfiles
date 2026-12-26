@@ -1,3 +1,11 @@
+# Is this a terminal I typed into, not a script or coding agent?
+# Checked first because p10k instant prompt redirects stdin/stdout while this file loads.
+unset _my_terminal
+if [[ -o interactive && -t 0 && -t 1 && -z "$ZSH_EXECUTION_STRING" \
+  && -z "$CLAUDECODE$AI_AGENT$CODEX_THREAD_ID$CODEX_CI$CODEX_SANDBOX$OPENCODE$GEMINI_CLI$CURSOR_AGENT" ]]; then
+  _my_terminal=1
+fi
+
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.
@@ -153,7 +161,11 @@ function ls {
 # shell integrations
 # eval "$(fzf --zsh)"
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-eval "$(zoxide init --cmd cd zsh)"
+# zoxide replaces cd, which breaks coding agents, so load it only in my own terminals
+if [[ -n "$_my_terminal" ]] && (( $+commands[zoxide] )); then
+  eval "$(zoxide init --cmd cd zsh)"
+fi
+unset _my_terminal
 # thefuck (Auto correct commands)
 # INSTALL: pip install thefuck
 # https://github.com/nvbn/thefuck?tab=readme-ov-file
